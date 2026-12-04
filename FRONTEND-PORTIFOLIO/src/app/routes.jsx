@@ -1,16 +1,11 @@
-import { Route } from "react-router-dom";
-import { createBrowserRouter, createRoutesFromElements } from "react-router-dom";
+import { Navigate, createBrowserRouter } from "react-router-dom";
+import HomePage from "../pages/HomePage";
 
-import HomeSelect from "../pages/HomeSelect";
-import DevPortfolioPage from "../pages/DevPortfolioPage";
-import ClientPage from "../pages/ClientPage";
+const toHome = <Navigate to="/" replace />;
 
-export default createBrowserRouter(
-  createRoutesFromElements(
-    <>
-      <Route path="/" element={<HomeSelect />} />
-      <Route path="/dev" element={<DevPortfolioPage />} />
-      <Route path="/cliente" element={<ClientPage />} />
-    </>
-  )
-);
+export default createBrowserRouter([
+  { path: "/", element: <HomePage /> },
+  { path: "/dev", element: toHome },
+  { path: "/cliente", element: toHome },
+  { path: "*", element: toHome },
+]);

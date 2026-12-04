@@ -1,6 +1,7 @@
+import { isValidElement } from "react";
 import { useTranslation } from "react-i18next";
 
-export default function Button({ Icon, name, onClick, variant = "primary", type = "button" }) {
+export default function Button({ Icon, name, onClick, href, variant = "primary", type = "button" }) {
   const { t } = useTranslation();
 
   const variants = {
@@ -13,30 +14,39 @@ export default function Button({ Icon, name, onClick, variant = "primary", type 
 
   const renderIcon = () => {
     if (!Icon) return null;
-    if (typeof Icon === "object") return Icon;
-    if (typeof Icon === "function") return <Icon />;
-    return null;
+    if (isValidElement(Icon)) return Icon;
+    return <Icon />;
   };
+
+  const className = `
+    rounded-xl h-12 w-full max-w-[320px]
+    flex items-center justify-center gap-2
+    font-medium text-sm
+    transition-all duration-300 ease-in-out
+    hover:scale-[1.05]
+    active:scale-[0.97]
+    px-6
+    ${variants[variant]}
+  `;
+
+  const content = (
+    <>
+      {renderIcon()}
+      <span>{t(name)}</span>
+    </>
+  );
 
   return (
     <div className="pt-2 flex justify-center">
-      <button
-        type={type}
-        onClick={onClick}
-        className={`
-          rounded-xl h-12 w-full max-w-[320px]
-          flex items-center justify-center gap-2
-          font-medium text-sm
-          transition-all duration-300 ease-in-out
-          hover:scale-[1.05]
-          active:scale-[0.97]
-          px-6
-          ${variants[variant]}
-        `}
-      >
-        {renderIcon()}
-        <span>{t(name)}</span>
-      </button>
+      {href ? (
+        <a href={href} target={href.startsWith("#") ? undefined : "_blank"} rel="noopener noreferrer" className={className}>
+          {content}
+        </a>
+      ) : (
+        <button type={type} onClick={onClick} className={className}>
+          {content}
+        </button>
+      )}
     </div>
   );
 }
