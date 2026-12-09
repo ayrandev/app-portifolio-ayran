@@ -1,6 +1,7 @@
 {
   "site": {
     "nav": {
+      "home": "Início",
       "services": "Soluções",
       "projects": "Projetos",
       "afipe": "Afipe",

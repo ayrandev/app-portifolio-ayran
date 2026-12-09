@@ -4,6 +4,7 @@ import { company } from "../../config/company";
 import { irParaSecao } from "../../hooks/irParaSecao";
 
 const LINKS = [
+  { key: "home", id: "top" },
   { key: "services", id: "servicos" },
   { key: "projects", id: "projetos" },
   { key: "afipe", href: "/afipe" },

@@ -184,22 +184,29 @@ function Lateral({ lado, onClick, label }) {
 
 /**
  * Topo da home em slides: Minhas soluções, Afipe, Sonatta e Emily. Passa sozinho, também com o
- * mouse em cima (só não passa com "reduzir movimento"); as laterais voltam e avançam,
+ * mouse em cima; clicar no slide o deixa parado para ler (até usar as setas, as bolinhas ou
+ * arrastar), e com "reduzir movimento" não passa sozinho. As laterais voltam e avançam,
  * as bolinhas mostram o slide atual, e no celular dá para arrastar.
  */
 export default function Hero() {
   const { t } = useTranslation();
   const [atual, setAtual] = useState(0);
+  // parado: a pessoa clicou no slide para ler com calma
+  const [parado, setParado] = useState(false);
   const toque = useRef(null);
-  const ir = useCallback((i) => setAtual((i + SLIDES.length) % SLIDES.length), []);
+  // trocar de slide pelos controles volta a passar sozinho
+  const ir = useCallback((i) => {
+    setParado(false);
+    setAtual((i + SLIDES.length) % SLIDES.length);
+  }, []);
   const tempo = SLIDES[atual].tempo;
 
   useEffect(() => {
     const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduzir) return undefined;
+    if (parado || reduzir) return undefined;
     const id = setTimeout(() => ir(atual + 1), tempo);
     return () => clearTimeout(id);
-  }, [atual, ir, tempo]);
+  }, [atual, parado, ir, tempo]);
 
   return (
     <section
@@ -217,7 +224,7 @@ export default function Hero() {
 
       <div className="max-w-6xl mx-auto">
         {/* os slides ficam empilhados na mesma célula: a altura é a do maior */}
-        <div className="grid">
+        <div className="grid" onClick={() => setParado(true)}>
           {SLIDES.map(({ key, Conteudo }, i) => (
             <div
               key={key}
@@ -253,10 +260,10 @@ export default function Hero() {
               {/* o atual enche conforme o tempo do slide */}
               {i === atual && (
                 <span
-                  key={atual}
+                  key={`${atual}-${parado}`}
                   aria-hidden
-                  className="absolute inset-y-0 left-0 bg-accent animate-[progresso_linear_forwards]"
-                  style={{ animationDuration: `${tempo}ms` }}
+                  className={`absolute inset-y-0 left-0 bg-accent ${parado ? "w-full" : "animate-[progresso_linear_forwards]"}`}
+                  style={parado ? undefined : { animationDuration: `${tempo}ms` }}
                 />
               )}
             </button>

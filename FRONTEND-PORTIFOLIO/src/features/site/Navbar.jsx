@@ -8,6 +8,7 @@ import { irParaSecao } from "../../hooks/irParaSecao";
 
 // seções da home; o clique rola sem gravar "#secao" no endereço (ver irParaSecao)
 const LINKS = [
+  { key: "home", id: "top" },
   { key: "services", id: "servicos" },
   { key: "projects", id: "projetos" },
   { key: "about", id: "sobre" },
