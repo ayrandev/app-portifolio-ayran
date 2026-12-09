@@ -184,6 +184,15 @@
         "Monthly or yearly subscription, with 30 days free",
         "Without a subscription, your data stays available to view"
       ],
+      "launch": {
+        "badge": "Launch price",
+        "monthly": "R$ 6.90/month",
+        "or": "or",
+        "yearly": "R$ 59.90/year",
+        "regular": "Regular price:",
+        "regularPrices": "R$ 9.90/month and R$ 79.90/year",
+        "note": "Subscribe at launch and keep this price for as long as your subscription stays active."
+      },
       "ctaTitle": "Afipe is coming soon",
       "ctaText": "Want to know when it is available on Google Play? Send us a message and we will let you know."
     },

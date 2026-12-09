@@ -12,6 +12,7 @@ import {
   Wallet,
   Zap,
   ListChecks,
+  Sparkles,
 } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import Navbar from "../features/site/Navbar";
@@ -161,6 +162,22 @@ export default function AfipePage() {
                     </li>
                   ))}
                 </ul>
+                {/* preço de lançamento: vale para quem assinar no lançamento, enquanto mantiver a assinatura */}
+                <div className="mt-6 border-l-2 border-accent pl-4">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-accent text-black px-3 py-1 text-xs font-semibold">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    {t("site.afipe.launch.badge")}
+                  </span>
+                  <p className="mt-3 font-display text-xl font-semibold text-ink">
+                    {t("site.afipe.launch.monthly")}{" "}
+                    <span className="text-subtle font-normal">{t("site.afipe.launch.or")}</span>{" "}
+                    {t("site.afipe.launch.yearly")}
+                  </p>
+                  <p className="mt-1 text-sm text-subtle">
+                    {t("site.afipe.launch.regular")} <s>{t("site.afipe.launch.regularPrices")}</s>
+                  </p>
+                  <p className="mt-2 text-xs text-subtle">{t("site.afipe.launch.note")}</p>
+                </div>
                 <Link to={AFIPE_TERMOS} className="mt-6 inline-flex text-sm font-medium text-accent hover:underline">
                   {t("site.afipe.termsLink")} →
                 </Link>

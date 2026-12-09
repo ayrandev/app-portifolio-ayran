@@ -184,6 +184,15 @@
         "Assinatura mensal ou anual, com 30 dias grátis",
         "Sem assinatura, seus dados continuam disponíveis para consulta"
       ],
+      "launch": {
+        "badge": "Preço de lançamento",
+        "monthly": "R$ 6,90/mês",
+        "or": "ou",
+        "yearly": "R$ 59,90/ano",
+        "regular": "Preço normal:",
+        "regularPrices": "R$ 9,90/mês e R$ 79,90/ano",
+        "note": "Quem assinar no lançamento mantém esse preço enquanto a assinatura estiver ativa."
+      },
       "ctaTitle": "O Afipe chega em breve",
       "ctaText": "Quer saber quando ele estiver disponível no Google Play? Mande uma mensagem e avisamos você."
     },
