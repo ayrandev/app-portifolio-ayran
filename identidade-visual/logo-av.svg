@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>AV Soluções Digitais</title>
+  <defs><clipPath id="c"><rect x="0" y="128" width="512" height="256"/></clipPath></defs>
+  <rect width="512" height="512" fill="#032F33"/>
+  <g stroke="#00D1A0" stroke-width="12" stroke-linecap="butt">
+    <path d="M176 72V112M256 72V112M336 72V112M176 400V440M256 400V440M336 400V440M72 176H112M72 256H112M72 336H112M400 176H440M400 256H440M400 336H440"/>
+  </g>
+  <rect x="112" y="112" width="288" height="288" rx="26" fill="#05383C" stroke="#00D1A0" stroke-width="8"/>
+  <g transform="translate(256 256) scale(.62) translate(-256 -256)">
+    <g clip-path="url(#c)" fill="none" stroke-width="46" stroke-miterlimit="10" stroke="#F4FBF8">
+      <polyline points="75.5,414 176,128 276.5,414"/>
+      <polyline points="235.5,98 336,384 436.5,98"/>
+    </g>
+  </g>
+</svg>
