@@ -27,7 +27,7 @@ export default function Footer() {
       <div className="max-w-6xl mx-auto px-6 py-10 flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
         <div className="max-w-xs">
           <div className="flex items-center gap-3">
-            <img src="/Logo_Ayran.png" alt="" className="w-9 h-9 rounded-lg border border-line" />
+            <img src="/logo-av.svg" alt="" className="w-12 h-12" />
             <span className="font-display font-semibold text-ink">{company.name}</span>
           </div>
           <p className="mt-3 text-sm text-subtle">{t("site.footer.tagline")}</p>

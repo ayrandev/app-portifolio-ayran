@@ -30,7 +30,7 @@ export default function Navbar() {
             irParaSecao(e, "top");
           }}
         >
-          <img src="/Logo_Ayran.png" alt="" className="w-9 h-9 rounded-lg border border-line" />
+          <img src="/logo-av.svg" alt="" className="w-12 h-12" />
           <span className="font-display font-semibold text-ink text-sm sm:text-base">
             {company.name}
           </span>

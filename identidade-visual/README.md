@@ -9,8 +9,10 @@ Monograma **AV** dentro de um chip (placa eletrônica), em formas chapadas, sem 
 | Arquivo | Uso |
 |---|---|
 | `logo-av.svg` | Arquivo-fonte vetorial. Use para gerar qualquer tamanho. |
-| `logo-av-512.png` | 512 × 512 px, fundo opaco. Ícone da Play Store, redes sociais, favicon. |
-| `../FRONTEND-PORTIFOLIO/public/Logo_Ayran.png` | Cópia usada no menu, no rodapé e no favicon do site. |
+| `logo-av-512.png` | 512 × 512 px, fundo opaco. Ícone da Play Store e redes sociais. |
+| `logo-av-sem-fundo.svg` | Só o chip, com fundo transparente e recortado rente. Para menu, rodapé e qualquer lugar sobre outra cor. |
+| `../FRONTEND-PORTIFOLIO/public/logo-av.svg` | Cópia sem fundo usada no menu e no rodapé do site (48 px). |
+| `../FRONTEND-PORTIFOLIO/public/Logo_Ayran.png` | Versão com fundo, usada como favicon do site. |
 
 Regras
 - Fundo sempre verde-petróleo `#032F33`, em quadrado cheio. Os cantos arredondados ficam por conta de cada plataforma.
