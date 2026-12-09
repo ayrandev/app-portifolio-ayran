@@ -59,3 +59,9 @@ body {
   opacity: 1;
   transform: translateY(0);
 }
+
+/* barrinha de tempo do slide atual do topo (Hero) */
+@keyframes progresso {
+  from { width: 0; }
+  to { width: 100%; }
+}

@@ -39,7 +39,7 @@ export default function Button({ Icon, name, onClick, href, variant = "primary",
   return (
     <div className="pt-2 flex justify-center">
       {href ? (
-        <a href={href} target={/^https?:/.test(href) ? "_blank" : undefined} rel="noopener noreferrer" className={className}>
+        <a href={href} onClick={onClick} target={/^https?:/.test(href) ? "_blank" : undefined} rel="noopener noreferrer" className={className}>
           {content}
         </a>
       ) : (

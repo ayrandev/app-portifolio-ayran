@@ -4,14 +4,14 @@ import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "../../components/ui/LanguageSwitcher";
 import ThemeToggle from "../../theme/ThemeToggle";
 import { company } from "../../config/company";
+import { irParaSecao } from "../../hooks/irParaSecao";
 
-// com "/" na frente para funcionar também fora da home (ex.: /afipe)
+// seções da home; o clique rola sem gravar "#secao" no endereço (ver irParaSecao)
 const LINKS = [
-  // Soluções: o Afipe (logo abaixo do topo) e, em seguida, os serviços
-  { key: "services", href: "/#afipe" },
-  { key: "projects", href: "/#projetos" },
-  { key: "about", href: "/#sobre" },
-  { key: "contact", href: "/#contato" },
+  { key: "services", id: "servicos" },
+  { key: "projects", id: "projetos" },
+  { key: "about", id: "sobre" },
+  { key: "contact", id: "contato" },
 ];
 
 export default function Navbar() {
@@ -21,7 +21,14 @@ export default function Navbar() {
   return (
     <header className="fixed top-0 inset-x-0 z-50 border-b border-line bg-canvas/80 backdrop-blur-md">
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
-        <a href="/#top" className="flex items-center gap-3 shrink-0" onClick={() => setOpen(false)}>
+        <a
+          href="/"
+          className="flex items-center gap-3 shrink-0"
+          onClick={(e) => {
+            setOpen(false);
+            irParaSecao(e, "top");
+          }}
+        >
           <img src="/Logo_Ayran.png" alt="" className="w-9 h-9 rounded-lg border border-line" />
           <span className="font-display font-semibold text-ink text-sm sm:text-base">
             {company.name}
@@ -29,8 +36,13 @@ export default function Navbar() {
         </a>
 
         <nav className="hidden md:flex items-center gap-8">
-          {LINKS.map(({ key, href }) => (
-            <a key={key} href={href} className="text-sm text-subtle hover:text-accent transition-colors">
+          {LINKS.map(({ key, id }) => (
+            <a
+              key={key}
+              href={`/#${id}`}
+              onClick={(e) => irParaSecao(e, id)}
+              className="text-sm text-subtle hover:text-accent transition-colors"
+            >
               {t(`site.nav.${key}`)}
             </a>
           ))}
@@ -55,11 +67,14 @@ export default function Navbar() {
 
       {open && (
         <nav className="md:hidden border-t border-line bg-canvas px-6 py-4 flex flex-col gap-1">
-          {LINKS.map(({ key, href }) => (
+          {LINKS.map(({ key, id }) => (
             <a
               key={key}
-              href={href}
-              onClick={() => setOpen(false)}
+              href={`/#${id}`}
+              onClick={(e) => {
+                setOpen(false);
+                irParaSecao(e, id);
+              }}
               className="py-3 text-ink hover:text-accent transition-colors"
             >
               {t(`site.nav.${key}`)}

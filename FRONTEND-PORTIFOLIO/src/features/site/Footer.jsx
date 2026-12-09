@@ -1,13 +1,14 @@
 import { useTranslation } from "react-i18next";
 import { FaInstagram, FaLinkedin, FaGithub } from "react-icons/fa";
 import { company } from "../../config/company";
+import { irParaSecao } from "../../hooks/irParaSecao";
 
 const LINKS = [
-  { key: "services", href: "/#afipe" },
-  { key: "projects", href: "/#projetos" },
+  { key: "services", id: "servicos" },
+  { key: "projects", id: "projetos" },
   { key: "afipe", href: "/afipe" },
-  { key: "about", href: "/#sobre" },
-  { key: "contact", href: "/#contato" },
+  { key: "about", id: "sobre" },
+  { key: "contact", id: "contato" },
 ];
 
 const SOCIALS = [
@@ -34,9 +35,12 @@ export default function Footer() {
         <div>
           <h4 className="font-display text-sm font-semibold text-ink mb-4">{t("site.footer.navTitle")}</h4>
           <ul className="space-y-2">
-            {LINKS.map(({ key, href }) => (
+            {LINKS.map(({ key, id, href }) => (
               <li key={key}>
-                <a href={href} className="text-sm text-subtle hover:text-accent transition-colors">
+                <a
+                  href={href ?? `/#${id}`}
+                  onClick={id ? (e) => irParaSecao(e, id) : undefined}
+                  className="text-sm text-subtle hover:text-accent transition-colors">
                   {t(`site.nav.${key}`)}
                 </a>
               </li>
