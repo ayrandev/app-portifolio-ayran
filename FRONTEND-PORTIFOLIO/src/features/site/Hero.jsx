@@ -184,8 +184,8 @@ function Lateral({ lado, onClick, label }) {
 
 /**
  * Topo da home em slides: Minhas soluções, Afipe, Sonatta e Emily. Passa sozinho, também com o
- * mouse em cima; clicar no slide o deixa parado para ler (até usar as setas, as bolinhas ou
- * arrastar), e com "reduzir movimento" não passa sozinho. As laterais voltam e avançam,
+ * mouse em cima; clicar no slide pausa e clicar de novo retoma (as setas, as bolinhas e o
+ * arrastar também retomam), e com "reduzir movimento" não passa sozinho. As laterais voltam e avançam,
  * as bolinhas mostram o slide atual, e no celular dá para arrastar.
  */
 export default function Hero() {
@@ -224,7 +224,13 @@ export default function Hero() {
 
       <div className="max-w-6xl mx-auto">
         {/* os slides ficam empilhados na mesma célula: a altura é a do maior */}
-        <div className="grid" onClick={() => setParado(true)}>
+        {/* clicar no slide pausa; clicar de novo volta a passar (botões e links não contam) */}
+        <div
+          className="grid"
+          onClick={(e) => {
+            if (!e.target.closest("a, button")) setParado((p) => !p);
+          }}
+        >
           {SLIDES.map(({ key, Conteudo }, i) => (
             <div
               key={key}
