@@ -3,6 +3,7 @@
     "nav": {
       "services": "Serviços",
       "projects": "Projetos",
+      "afipe": "Afipe",
       "about": "Sobre",
       "contact": "Contato",
       "menu": "Abrir menu",
@@ -112,6 +113,74 @@
       }
     },
 
+    "afipe": {
+      "badge": "Produto da AV Soluções Digitais",
+      "soon": "Em breve no Google Play",
+      "title": "Afipe: seu controle financeiro, fácil e sem surpresas",
+      "subtitle": "Organize suas contas, preveja os gastos e as receitas dos próximos meses e veja, com clareza, quanto vai sobrar. Tudo no seu celular, sem cadastro e sem senha.",
+      "more": "Conhecer o Afipe",
+      "notify": "Quero ser avisado",
+      "notifyMessage": "Olá! Quero ser avisado quando o Afipe for lançado.",
+      "privacy": "Política de privacidade",
+      "highlights": [
+        "Contas, cartões e parcelas",
+        "Previsão de 6 meses",
+        "Renda fixa ou variável",
+        "Dados só no celular"
+      ],
+      "featuresTitle": "Tudo o que você precisa para cuidar do seu dinheiro",
+      "features": [
+        {
+          "title": "Organize suas contas",
+          "text": "Contas fixas, assinaturas, cartões e compras parceladas num lugar só. Cadastra uma vez e o Afipe lança todo mês."
+        },
+        {
+          "title": "Preveja gastos e receitas",
+          "text": "Veja os próximos seis meses: quanto entra, quanto sai e quando as parcelas terminam."
+        },
+        {
+          "title": "Lance em segundos",
+          "text": "Digite o valor, escolha a forma de pagamento e a categoria. Pronto."
+        },
+        {
+          "title": "Renda fixa ou variável",
+          "text": "Salário, quinzena ou renda de autônomo: informe a média e lance o que entra no dia a dia."
+        },
+        {
+          "title": "Lembretes que ajudam",
+          "text": "Avisos antes do vencimento e um lembrete diário para não esquecer de anotar."
+        },
+        {
+          "title": "Backup protegido",
+          "text": "Leve seus dados para outro celular com um arquivo criptografado por uma senha que só você conhece."
+        }
+      ],
+      "screensTitle": "Por dentro do app",
+      "screens": {
+        "inicio": "Início: o resultado do mês",
+        "previsao": "Previsão dos próximos meses",
+        "lancar": "Lançar um gasto",
+        "recorrencias": "Contas fixas e cartões"
+      },
+      "privacyTitle": "Seus dados ficam só no seu celular",
+      "privacyText": "O Afipe não tem servidor com os seus dados. Nós não vemos, não recebemos e não vendemos nada do que você anota.",
+      "privacyItems": [
+        "Sem cadastro, e-mail ou senha",
+        "Banco de dados criptografado no aparelho",
+        "Sem anúncios e sem acesso à sua conta bancária",
+        "Bloqueio com digital, rosto ou PIN"
+      ],
+      "privacyLink": "Ler a política de privacidade",
+      "planTitle": "Experimente sem compromisso",
+      "planItems": [
+        "7 dias para conhecer o app à vontade",
+        "Assinatura mensal ou anual, com 30 dias grátis",
+        "Sem assinatura, seus dados continuam disponíveis para consulta"
+      ],
+      "ctaTitle": "O Afipe chega em breve",
+      "ctaText": "Quer saber quando ele estiver disponível no Google Play? Mande uma mensagem e avisamos você."
+    },
+
     "about": {
       "title": "Sobre a AV Soluções Digitais",
       "p1": "A AV Soluções Digitais desenvolve sites, sistemas e ferramentas digitais para comércios, autônomos e empresas que querem crescer e se destacar na internet.",
@@ -163,7 +232,8 @@
       "navTitle": "Navegação",
       "contactTitle": "Contato",
       "rights": "Todos os direitos reservados.",
-      "cnpj": "CNPJ"
+      "cnpj": "CNPJ",
+      "afipePrivacy": "Afipe: política de privacidade"
     }
   }
 }

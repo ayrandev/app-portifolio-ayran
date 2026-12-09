@@ -3,10 +3,11 @@ import { FaInstagram, FaLinkedin, FaGithub } from "react-icons/fa";
 import { company } from "../../config/company";
 
 const LINKS = [
-  { key: "services", href: "#servicos" },
-  { key: "projects", href: "#projetos" },
-  { key: "about", href: "#sobre" },
-  { key: "contact", href: "#contato" },
+  { key: "services", href: "/#servicos" },
+  { key: "projects", href: "/#projetos" },
+  { key: "afipe", href: "/afipe" },
+  { key: "about", href: "/#sobre" },
+  { key: "contact", href: "/#contato" },
 ];
 
 const SOCIALS = [
@@ -40,6 +41,11 @@ export default function Footer() {
                 </a>
               </li>
             ))}
+            <li>
+              <a href="/afipe/privacidade" className="text-sm text-subtle hover:text-accent transition-colors">
+                {t("site.footer.afipePrivacy")}
+              </a>
+            </li>
           </ul>
         </div>
 

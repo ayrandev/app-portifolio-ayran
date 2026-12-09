@@ -7,7 +7,7 @@ export const company = {
   whatsappDisplay: "(85) 98539-8517",
   city: "Fortaleza · CE",
   address: "",
-  email: "",
+  email: "ayran.developer@gmail.com",
   instagram: "https://www.instagram.com/avsolucoesdigitais_",
   linkedin: "",
   github: "",

@@ -5,11 +5,13 @@ import LanguageSwitcher from "../../components/ui/LanguageSwitcher";
 import ThemeToggle from "../../theme/ThemeToggle";
 import { company } from "../../config/company";
 
+// com "/" na frente para funcionar também fora da home (ex.: /afipe)
 const LINKS = [
-  { key: "services", href: "#servicos" },
-  { key: "projects", href: "#projetos" },
-  { key: "about", href: "#sobre" },
-  { key: "contact", href: "#contato" },
+  { key: "services", href: "/#servicos" },
+  { key: "projects", href: "/#projetos" },
+  { key: "afipe", href: "/afipe" },
+  { key: "about", href: "/#sobre" },
+  { key: "contact", href: "/#contato" },
 ];
 
 export default function Navbar() {
@@ -19,7 +21,7 @@ export default function Navbar() {
   return (
     <header className="fixed top-0 inset-x-0 z-50 border-b border-line bg-canvas/80 backdrop-blur-md">
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
-        <a href="#top" className="flex items-center gap-3 shrink-0" onClick={() => setOpen(false)}>
+        <a href="/#top" className="flex items-center gap-3 shrink-0" onClick={() => setOpen(false)}>
           <img src="/Logo_Ayran.png" alt="" className="w-9 h-9 rounded-lg border border-line" />
           <span className="font-display font-semibold text-ink text-sm sm:text-base">
             {company.name}

@@ -3,6 +3,7 @@
     "nav": {
       "services": "Services",
       "projects": "Projects",
+      "afipe": "Afipe",
       "about": "About",
       "contact": "Contact",
       "menu": "Open menu",
@@ -112,6 +113,74 @@
       }
     },
 
+    "afipe": {
+      "badge": "A product by AV Soluções Digitais",
+      "soon": "Coming soon to Google Play",
+      "title": "Afipe: your money under control, easy and with no surprises",
+      "subtitle": "Organize your bills, forecast expenses and income for the coming months and see clearly how much will be left. All on your phone, with no sign-up and no password.",
+      "more": "Discover Afipe",
+      "notify": "Notify me",
+      "notifyMessage": "Hi! I would like to be notified when Afipe launches.",
+      "privacy": "Privacy policy",
+      "highlights": [
+        "Bills, cards and installments",
+        "6-month forecast",
+        "Fixed or variable income",
+        "Data stays on your phone"
+      ],
+      "featuresTitle": "Everything you need to take care of your money",
+      "features": [
+        {
+          "title": "Organize your bills",
+          "text": "Fixed bills, subscriptions, credit cards and installments in one place. Add them once and Afipe records them every month."
+        },
+        {
+          "title": "Forecast expenses and income",
+          "text": "See the next six months: what comes in, what goes out and when installments end."
+        },
+        {
+          "title": "Record in seconds",
+          "text": "Type the amount, pick the payment method and the category. Done."
+        },
+        {
+          "title": "Fixed or variable income",
+          "text": "Salary, twice a month or self-employed income: enter your average and record what comes in each day."
+        },
+        {
+          "title": "Helpful reminders",
+          "text": "Alerts before due dates and a daily reminder so you never forget to write things down."
+        },
+        {
+          "title": "Protected backup",
+          "text": "Move your data to another phone with a file encrypted by a password only you know."
+        }
+      ],
+      "screensTitle": "Inside the app",
+      "screens": {
+        "inicio": "Home: the month at a glance",
+        "previsao": "Forecast for the coming months",
+        "lancar": "Recording an expense",
+        "recorrencias": "Fixed bills and cards"
+      },
+      "privacyTitle": "Your data stays on your phone",
+      "privacyText": "Afipe has no server with your data. We do not see, receive or sell anything you write down.",
+      "privacyItems": [
+        "No sign-up, email or password",
+        "Encrypted database on the device",
+        "No ads and no access to your bank account",
+        "Lock with fingerprint, face or PIN"
+      ],
+      "privacyLink": "Read the privacy policy",
+      "planTitle": "Try it with no strings attached",
+      "planItems": [
+        "7 days to explore the app freely",
+        "Monthly or yearly subscription, with 30 days free",
+        "Without a subscription, your data stays available to view"
+      ],
+      "ctaTitle": "Afipe is coming soon",
+      "ctaText": "Want to know when it is available on Google Play? Send us a message and we will let you know."
+    },
+
     "about": {
       "title": "About AV Soluções Digitais",
       "p1": "AV Soluções Digitais builds websites, systems and digital tools for shops, freelancers and companies that want to grow and stand out online.",
@@ -163,6 +232,7 @@
       "navTitle": "Navigation",
       "contactTitle": "Contact",
       "rights": "All rights reserved.",
+      "afipePrivacy": "Afipe: privacy policy",
       "cnpj": "CNPJ"
     }
   }
