@@ -184,6 +184,41 @@
         "Monthly or yearly subscription, with 30 days free",
         "Without a subscription, your data stays available to view"
       ],
+      "purpose": {
+        "eyebrow": "Our purpose",
+        "title": "Why Afipe exists",
+        "lead": "Some people reach the middle of the month not knowing if the money will last.",
+        "paragraphs": [
+          "Some open their credit card bill afraid of the amount, find an installment they had forgotten, or watch their salary come in and, a few days later, no longer know where it went. And there is the silent weight of debt: the kind others do not see, but that follows a person at work, at home and at bedtime.",
+          "Most of the time, what is missing is not just money. It is clarity. Without seeing the way forward, it is not possible to decide, and without deciding, the struggle repeats month after month.",
+          "Afipe was created to change that. Our purpose is to help people take back control of their financial lives, with simplicity and respect. Afipe shows where the money is going, anticipates the bills of the coming months and reveals, honestly, what is really left. With that, each person is better able to organize their bills, avoid new debt and plan their way out of the debt they already have.",
+          "We know no app can solve a debt on its own. But we believe the first step out of a tight spot is seeing the situation clearly. It is from that clarity that the choices which bring back peace of mind are made."
+        ],
+        "valuesTitle": "Our values",
+        "values": [
+          {
+            "title": "Clarity",
+            "text": "Simple, honest financial information, so anyone can understand their own situation without being an expert."
+          },
+          {
+            "title": "Respect",
+            "text": "No one should feel ashamed of their financial life. Afipe welcomes, it does not judge."
+          },
+          {
+            "title": "Simplicity",
+            "text": "Managing money should not be one more heavy chore. A few taps are enough to keep everything up to date."
+          },
+          {
+            "title": "Privacy",
+            "text": "Financial data belongs to the person who records it. That is why it stays only on the user's phone: no sign-up, no server, no selling of information."
+          },
+          {
+            "title": "Autonomy",
+            "text": "Afipe does not decide for anyone. It provides clarity; the choices always belong to the user."
+          }
+        ],
+        "closing": "Because with clarity, each person can take the next step and take better care of their own life."
+      },
       "launch": {
         "badge": "Launch price",
         "monthly": "R$ 6.90/month",

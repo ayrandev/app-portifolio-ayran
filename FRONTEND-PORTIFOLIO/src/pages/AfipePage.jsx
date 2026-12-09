@@ -38,6 +38,8 @@ export default function AfipePage() {
   const recursos = t("site.afipe.features", { returnObjects: true });
   const privacidade = t("site.afipe.privacyItems", { returnObjects: true });
   const plano = t("site.afipe.planItems", { returnObjects: true });
+  const proposito = t("site.afipe.purpose.paragraphs", { returnObjects: true });
+  const valores = t("site.afipe.purpose.values", { returnObjects: true });
   const avisar = whatsappLink(t("site.afipe.notifyMessage"));
 
   return (
@@ -84,6 +86,45 @@ export default function AfipePage() {
                   className="relative w-40 sm:w-52 mt-14 -ml-10 rotate-3"
                 />
               </div>
+            </div>
+          </section>
+
+          {/* propósito e valores */}
+          <section className="px-6 py-16 sm:py-20">
+            <div className="max-w-3xl mx-auto">
+              <span className="reveal text-xs font-semibold uppercase tracking-widest text-accent">
+                {t("site.afipe.purpose.eyebrow")}
+              </span>
+              <h2 className="reveal mt-3 font-display text-3xl sm:text-4xl font-bold text-ink">
+                {t("site.afipe.purpose.title")}
+              </h2>
+              <p className="reveal mt-8 border-l-2 border-accent pl-5 font-display text-xl sm:text-2xl text-ink leading-snug">
+                {t("site.afipe.purpose.lead")}
+              </p>
+              <div className="mt-8 space-y-5 text-subtle leading-relaxed">
+                {proposito.map((p) => (
+                  <p key={p} className="reveal">
+                    {p}
+                  </p>
+                ))}
+              </div>
+            </div>
+            <div className="max-w-6xl mx-auto mt-16">
+              <h3 className="reveal font-display text-2xl font-bold text-ink">{t("site.afipe.purpose.valuesTitle")}</h3>
+              <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-5 gap-x-8 gap-y-10">
+                {valores.map((v, i) => (
+                  <article
+                    key={v.title}
+                    className="reveal border-t border-line pt-6"
+                    style={{ "--delay": `${(i % 5) * 0.08}s` }}
+                  >
+                    <span className="font-display text-sm font-semibold text-accent">0{i + 1}</span>
+                    <h4 className="mt-2 font-display text-lg font-semibold text-ink">{v.title}</h4>
+                    <p className="mt-2 text-sm text-subtle leading-relaxed">{v.text}</p>
+                  </article>
+                ))}
+              </div>
+              <p className="reveal mt-12 max-w-2xl font-display text-lg text-ink">{t("site.afipe.purpose.closing")}</p>
             </div>
           </section>
 

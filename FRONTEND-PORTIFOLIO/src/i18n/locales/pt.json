@@ -184,6 +184,41 @@
         "Assinatura mensal ou anual, com 30 dias grátis",
         "Sem assinatura, seus dados continuam disponíveis para consulta"
       ],
+      "purpose": {
+        "eyebrow": "Nosso propósito",
+        "title": "Por que o Afipe existe",
+        "lead": "Há quem chegue ao meio do mês sem saber se o dinheiro vai dar.",
+        "paragraphs": [
+          "Há quem abra a fatura do cartão com receio do valor, descubra uma parcela esquecida ou veja o salário entrar e, poucos dias depois, já não saiba para onde ele foi. E há o peso silencioso das dívidas: aquele que não aparece para os outros, mas acompanha a pessoa no trabalho, em casa e na hora de dormir.",
+          "Na maioria das vezes, o que falta não é apenas dinheiro. É clareza. Sem enxergar o caminho, não é possível decidir, e sem decidir, o aperto se repete mês após mês.",
+          "O Afipe nasceu para mudar essa realidade. Nosso propósito é ajudar pessoas a retomarem o controle da própria vida financeira, com simplicidade e respeito. O Afipe mostra para onde o dinheiro está indo, antecipa as contas dos próximos meses e revela, com honestidade, o que realmente sobra. Assim, cada pessoa ganha condições de organizar suas contas, evitar novas dívidas e planejar a saída das que já existem.",
+          "Sabemos que nenhum aplicativo resolve uma dívida sozinho. Mas acreditamos que o primeiro passo para sair do aperto é enxergar a situação com nitidez. É dessa clareza que nascem as escolhas que devolvem a tranquilidade."
+        ],
+        "valuesTitle": "Nossos valores",
+        "values": [
+          {
+            "title": "Clareza",
+            "text": "Informação financeira simples e honesta, para que qualquer pessoa entenda a própria situação sem precisar ser especialista."
+          },
+          {
+            "title": "Respeito",
+            "text": "Ninguém deve sentir vergonha da própria vida financeira. O Afipe acolhe, não julga."
+          },
+          {
+            "title": "Simplicidade",
+            "text": "Controlar o dinheiro não pode ser mais uma obrigação pesada. Poucos toques bastam para manter tudo em dia."
+          },
+          {
+            "title": "Privacidade",
+            "text": "Os dados financeiros pertencem a quem os registra. Por isso, ficam apenas no celular do usuário: sem cadastro, sem servidor, sem venda de informações."
+          },
+          {
+            "title": "Autonomia",
+            "text": "O Afipe não decide por ninguém. Ele oferece a clareza; as escolhas são sempre de quem usa."
+          }
+        ],
+        "closing": "Porque, com clareza, cada pessoa consegue dar o próximo passo e cuidar melhor da própria vida."
+      },
       "launch": {
         "badge": "Preço de lançamento",
         "monthly": "R$ 6,90/mês",
