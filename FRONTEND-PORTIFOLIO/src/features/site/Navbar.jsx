@@ -7,9 +7,9 @@ import { company } from "../../config/company";
 
 // com "/" na frente para funcionar também fora da home (ex.: /afipe)
 const LINKS = [
-  { key: "services", href: "/#servicos" },
+  // Soluções: o Afipe (logo abaixo do topo) e, em seguida, os serviços
+  { key: "services", href: "/#afipe" },
   { key: "projects", href: "/#projetos" },
-  { key: "afipe", href: "/afipe" },
   { key: "about", href: "/#sobre" },
   { key: "contact", href: "/#contato" },
 ];

@@ -3,7 +3,7 @@ import { FaInstagram, FaLinkedin, FaGithub } from "react-icons/fa";
 import { company } from "../../config/company";
 
 const LINKS = [
-  { key: "services", href: "/#servicos" },
+  { key: "services", href: "/#afipe" },
   { key: "projects", href: "/#projetos" },
   { key: "afipe", href: "/afipe" },
   { key: "about", href: "/#sobre" },

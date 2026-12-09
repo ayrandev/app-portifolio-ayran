@@ -26,9 +26,9 @@ export default function HomePage() {
         <Navbar />
         <main>
           <Hero />
+          <AfipeHighlight />
           <Services />
           <Projects />
-          <AfipeHighlight />
           <About />
           <Contact />
         </main>
