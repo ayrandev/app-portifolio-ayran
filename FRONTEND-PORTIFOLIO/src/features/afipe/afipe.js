@@ -17,3 +17,4 @@ export const AFIPE_TELAS = [
 
 export const AFIPE_PRIVACIDADE = "/afipe/privacidade";
 export const AFIPE_TERMOS = "/afipe/termos";
+export const AFIPE_FEEDBACK = "/afipe/feedback";

@@ -234,6 +234,67 @@
       }
     },
 
+    "afipeFeedback": {
+      "badge": "Teste do Afipe",
+      "title": "Como está sendo usar o Afipe?",
+      "subtitle": "Obrigado por testar! Responda o que quiser, nenhuma pergunta é obrigatória. Leva uns 2 minutos e ajuda muito a deixar o app melhor.",
+      "q": {
+        "rating": "De 1 a 5, que nota você dá para o app?",
+        "income": "Como é a sua renda?",
+        "onboarding": "Foi fácil fazer o cadastro inicial?",
+        "liked": "Do que você mais gostou?",
+        "problems": "Algo confundiu, travou ou deu erro?",
+        "missing": "O que você sentiu falta?",
+        "pay": "Depois dos 7 dias, você assinaria o Afipe?",
+        "about": "Sobre você (opcional)"
+      },
+      "income": {
+        "fixed": "Salário fixo",
+        "variable": "Varia todo mês (autônomo, MEI)",
+        "both": "Os dois"
+      },
+      "onboarding": {
+        "easy": "Muito fácil",
+        "ok": "Ok, mas tive dúvida",
+        "hard": "Difícil"
+      },
+      "features": {
+        "home": "Quanto sobra no mês",
+        "forecast": "Previsão dos próximos meses",
+        "add": "Lançar rápido",
+        "recurring": "Contas fixas e parcelas",
+        "reminders": "Lembretes",
+        "variable": "Renda variável",
+        "security": "Segurança e backup"
+      },
+      "pay": {
+        "yes": "Sim",
+        "maybe": "Talvez, depende do preço",
+        "no": "Não"
+      },
+      "ph": {
+        "problems": "Conte em qual tela foi e o que aconteceu",
+        "missing": "Uma função, uma informação, um jeito diferente de fazer...",
+        "name": "Seu nome",
+        "phone": "Modelo do celular (ex.: Galaxy A15)"
+      },
+      "submit": "Enviar pelo WhatsApp",
+      "hint": "Ao enviar, o WhatsApp abre com as suas respostas prontas para você confirmar.",
+      "msg": {
+        "hello": "Feedback do Afipe, de {{name}}:",
+        "anon": "um testador",
+        "rating": "Nota",
+        "income": "Renda",
+        "onboarding": "Cadastro inicial",
+        "liked": "Gostei de",
+        "problems": "Problemas",
+        "missing": "Senti falta de",
+        "pay": "Assinaria",
+        "phone": "Celular"
+      },
+      "cta": "Já está testando? Deixe seu feedback"
+    },
+
     "footer": {
       "tagline": "Sites, sistemas e soluções digitais sob medida.",
       "navTitle": "Navegação",

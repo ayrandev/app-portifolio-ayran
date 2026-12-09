@@ -19,7 +19,7 @@ import Footer from "../features/site/Footer";
 import TechBackground from "../components/ui/TechBackground";
 import Button from "../components/ui/Button";
 import PhoneShot from "../features/afipe/PhoneShot";
-import { AFIPE_ICONE, AFIPE_PRIVACIDADE, AFIPE_TELAS, AFIPE_TERMOS } from "../features/afipe/afipe";
+import { AFIPE_FEEDBACK, AFIPE_ICONE, AFIPE_PRIVACIDADE, AFIPE_TELAS, AFIPE_TERMOS } from "../features/afipe/afipe";
 import { whatsappLink } from "../config/company";
 import useScrollReveal from "../hooks/useScrollReveal";
 
@@ -176,6 +176,10 @@ export default function AfipePage() {
               <div className="mt-6">
                 <Button href={avisar} name="site.afipe.notify" Icon={FaWhatsapp} />
               </div>
+              {/* quem já está testando vai direto ao formulário */}
+              <Link to={AFIPE_FEEDBACK} className="mt-6 inline-flex text-sm font-medium text-accent hover:underline">
+                {t("site.afipeFeedback.cta")} →
+              </Link>
             </div>
           </section>
         </main>

@@ -234,6 +234,67 @@
       }
     },
 
+    "afipeFeedback": {
+      "badge": "Afipe beta",
+      "title": "How is Afipe working for you?",
+      "subtitle": "Thanks for testing! Answer whatever you like, nothing is required. It takes about 2 minutes and really helps make the app better.",
+      "q": {
+        "rating": "From 1 to 5, how would you rate the app?",
+        "income": "What is your income like?",
+        "onboarding": "Was the initial setup easy?",
+        "liked": "What did you like the most?",
+        "problems": "Was anything confusing, stuck or broken?",
+        "missing": "What did you miss?",
+        "pay": "After the 7 days, would you subscribe to Afipe?",
+        "about": "About you (optional)"
+      },
+      "income": {
+        "fixed": "Fixed salary",
+        "variable": "Varies every month (freelancer)",
+        "both": "Both"
+      },
+      "onboarding": {
+        "easy": "Very easy",
+        "ok": "Ok, but I had questions",
+        "hard": "Hard"
+      },
+      "features": {
+        "home": "What is left this month",
+        "forecast": "Forecast for the next months",
+        "add": "Quick entries",
+        "recurring": "Fixed bills and installments",
+        "reminders": "Reminders",
+        "variable": "Variable income",
+        "security": "Security and backup"
+      },
+      "pay": {
+        "yes": "Yes",
+        "maybe": "Maybe, depends on the price",
+        "no": "No"
+      },
+      "ph": {
+        "problems": "Tell us which screen and what happened",
+        "missing": "A feature, a piece of information, a different way to do something...",
+        "name": "Your name",
+        "phone": "Phone model (e.g. Galaxy A15)"
+      },
+      "submit": "Send via WhatsApp",
+      "hint": "WhatsApp opens with your answers ready for you to confirm.",
+      "msg": {
+        "hello": "Afipe feedback from {{name}}:",
+        "anon": "a tester",
+        "rating": "Rating",
+        "income": "Income",
+        "onboarding": "Initial setup",
+        "liked": "Liked",
+        "problems": "Problems",
+        "missing": "Missed",
+        "pay": "Would subscribe",
+        "phone": "Phone"
+      },
+      "cta": "Already testing? Leave your feedback"
+    },
+
     "footer": {
       "tagline": "Custom websites, systems and digital solutions.",
       "navTitle": "Navigation",
