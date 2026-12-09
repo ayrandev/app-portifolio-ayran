@@ -176,6 +176,7 @@
         "Sem anúncios e sem acesso à sua conta bancária",
         "Bloqueio com digital, rosto ou PIN"
       ],
+      "termsLink": "Ler os termos de uso",
       "privacyLink": "Ler a política de privacidade",
       "planTitle": "Experimente sem compromisso",
       "planItems": [
@@ -239,7 +240,8 @@
       "contactTitle": "Contato",
       "rights": "Todos os direitos reservados.",
       "cnpj": "CNPJ",
-      "afipePrivacy": "Afipe: política de privacidade"
+      "afipePrivacy": "Afipe: política de privacidade",
+      "afipeTerms": "Afipe: termos de uso"
     }
   }
 }

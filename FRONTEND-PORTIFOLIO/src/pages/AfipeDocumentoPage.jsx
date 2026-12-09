@@ -3,8 +3,14 @@ import { Link } from "react-router-dom";
 import Navbar from "../features/site/Navbar";
 import Footer from "../features/site/Footer";
 import TechBackground from "../components/ui/TechBackground";
-// mesmo texto de afipe/loja/politica-de-privacidade.md (copie de lá quando a política mudar)
+// mesmos textos de afipe/loja/*.md (copie de lá quando mudarem)
 import politica from "../content/afipe-politica-de-privacidade.md?raw";
+import termos from "../content/afipe-termos-de-uso.md?raw";
+
+const DOCUMENTOS = {
+  privacidade: { titulo: "Política de Privacidade · Afipe", texto: politica },
+  termos: { titulo: "Termos de Uso · Afipe", texto: termos },
+};
 
 /** **negrito**, `código` e [link](url) dentro de uma linha */
 function Inline({ texto }) {
@@ -23,7 +29,7 @@ function Inline({ texto }) {
   });
 }
 
-/** Markdown simples da política: títulos, parágrafos, listas e uma tabela. */
+/** Markdown simples dos documentos: títulos, parágrafos, listas e tabelas. */
 function Markdown({ texto }) {
   const blocos = [];
   const linhas = texto.split(/\r?\n/);
@@ -104,12 +110,13 @@ function Markdown({ texto }) {
   });
 }
 
-/** Política de privacidade do app Afipe (link usado na Google Play). */
-export default function AfipePrivacidadePage() {
+/** Documentos do app Afipe usados na Google Play: política de privacidade e termos de uso. */
+export default function AfipeDocumentoPage({ documento }) {
+  const { titulo, texto } = DOCUMENTOS[documento];
   useEffect(() => {
-    document.title = "Política de Privacidade · Afipe";
+    document.title = titulo;
     window.scrollTo(0, 0);
-  }, []);
+  }, [titulo]);
 
   return (
     <div className="relative min-h-screen bg-canvas overflow-clip">
@@ -120,7 +127,7 @@ export default function AfipePrivacidadePage() {
           <Link to="/afipe" className="inline-flex text-sm text-accent hover:underline">
             ← Afipe
           </Link>
-          <Markdown texto={politica} />
+          <Markdown texto={texto} />
         </main>
         <Footer />
       </div>

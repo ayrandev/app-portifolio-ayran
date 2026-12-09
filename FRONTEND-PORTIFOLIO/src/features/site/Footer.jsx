@@ -52,6 +52,11 @@ export default function Footer() {
                 {t("site.footer.afipePrivacy")}
               </a>
             </li>
+            <li>
+              <a href="/afipe/termos" className="text-subtle hover:text-accent transition-colors">
+                {t("site.footer.afipeTerms")}
+              </a>
+            </li>
           </ul>
         </nav>
 

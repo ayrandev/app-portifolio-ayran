@@ -176,6 +176,7 @@
         "No ads and no access to your bank account",
         "Lock with fingerprint, face or PIN"
       ],
+      "termsLink": "Read the terms of use",
       "privacyLink": "Read the privacy policy",
       "planTitle": "Try it with no strings attached",
       "planItems": [
@@ -239,6 +240,7 @@
       "contactTitle": "Contact",
       "rights": "All rights reserved.",
       "afipePrivacy": "Afipe: privacy policy",
+      "afipeTerms": "Afipe: terms of use",
       "cnpj": "CNPJ"
     }
   }

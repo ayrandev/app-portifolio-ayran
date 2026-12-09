@@ -19,7 +19,7 @@ import Footer from "../features/site/Footer";
 import TechBackground from "../components/ui/TechBackground";
 import Button from "../components/ui/Button";
 import PhoneShot from "../features/afipe/PhoneShot";
-import { AFIPE_ICONE, AFIPE_PRIVACIDADE, AFIPE_TELAS } from "../features/afipe/afipe";
+import { AFIPE_ICONE, AFIPE_PRIVACIDADE, AFIPE_TELAS, AFIPE_TERMOS } from "../features/afipe/afipe";
 import { whatsappLink } from "../config/company";
 import useScrollReveal from "../hooks/useScrollReveal";
 
@@ -161,6 +161,9 @@ export default function AfipePage() {
                     </li>
                   ))}
                 </ul>
+                <Link to={AFIPE_TERMOS} className="mt-6 inline-flex text-sm font-medium text-accent hover:underline">
+                  {t("site.afipe.termsLink")} →
+                </Link>
               </div>
             </div>
           </section>
