@@ -15,7 +15,7 @@
       "subtitle": "A AV Soluções Digitais cria sites, cardápios online e sistemas de gestão para comércios e empresas que querem organizar a operação e ser encontradas na internet.",
       "cta": "Solicitar orçamento",
       "secondary": "Ver serviços",
-      "slides": { "av": "Minhas soluções", "afipe": "Afipe", "sonatta": "Site da Sonatta", "emily": "Confirmação de presença", "delivered": "Projeto entregue", "prev": "Slide anterior", "next": "Próximo slide" },
+      "slides": { "av": "Minhas soluções", "afipe": "Afipe", "sonatta": "Site da Sonatta", "emily": "Confirmação de presença", "delivered": "Projeto entregue", "prev": "Slide anterior", "next": "Próximo slide", "app": "Aplicativo para celular", "mobileOf": "{{name}} no celular" },
       "message": "Olá! Vim pelo site da AV Soluções Digitais e gostaria de solicitar um orçamento."
     },
 
@@ -80,6 +80,8 @@
       "items": {
         "sonatta": {
           "title": "Site institucional da banda Sonatta",
+          "headline": "Sonatta Music: o site que vende a banda",
+          "pitch": "Para quem está planejando um casamento ou evento, o site mostra a banda como ela é: repertório, pacotes, depoimentos e galeria, com a agenda aberta e o pedido de orçamento a um toque do WhatsApp. Bonito no computador e, principalmente, no celular.",
           "problem": "Banda de eventos com dificuldade para apresentar o trabalho de forma profissional e fechar contratos.",
           "solution": "Site moderno que destaca a experiência do grupo e facilita o contato direto com os clientes.",
           "benefits": [
@@ -102,6 +104,8 @@
         },
         "emily": {
           "title": "Convite digital com painel de confirmação",
+          "headline": "Convite digital com confirmação de presença",
+          "pitch": "O convite do 1º aninho da Emily Maria virou um site: os convidados abrem o link, veem os detalhes da festa e confirmam presença em segundos. A família acompanha tudo num painel em tempo real, com adultos, crianças e presentes, e exporta a lista com um clique.",
           "problem": "Controlar confirmações de presença de um evento por WhatsApp e planilha vira bagunça rápido.",
           "solution": "Site de convite personalizado com confirmação de presença online e painel em tempo real para o organizador, feito com React e Supabase.",
           "benefits": [

@@ -69,7 +69,7 @@ export default function Contact() {
 
         <form
           onSubmit={handleSubmit}
-          className="reveal rounded-2xl border border-line bg-surface p-6 sm:p-8 flex flex-col gap-5"
+          className="reveal flex flex-col gap-5"
         >
           <div className="grid sm:grid-cols-2 gap-5">
             <label className="flex flex-col gap-2 text-sm text-subtle" htmlFor="contact-name">

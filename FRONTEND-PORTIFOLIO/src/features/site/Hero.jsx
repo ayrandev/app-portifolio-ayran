@@ -72,13 +72,21 @@ function SlideAfipe() {
   return (
     <div className="grid lg:grid-cols-2 gap-12 items-center">
       <div>
-        <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-medium text-accent">
-          <Smartphone className="w-3.5 h-3.5" />
-          {t("site.afipe.soon")}
-        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-2 rounded-full bg-accent text-black px-3 py-1 text-xs font-semibold">
+            <Smartphone className="w-3.5 h-3.5" />
+            {t("site.hero.slides.app")}
+          </span>
+          <span className="inline-flex items-center rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-medium text-accent">
+            {t("site.afipe.soon")}
+          </span>
+        </div>
         <div className="mt-6 flex items-center gap-3">
-          <img src={AFIPE_ICONE} alt="" className="w-11 h-11 rounded-xl" />
-          <span className="text-xs font-semibold uppercase tracking-widest text-subtle">{t("site.afipe.badge")}</span>
+          <img src={AFIPE_ICONE} alt="" className="w-12 h-12 rounded-2xl shadow-lg" />
+          <div>
+            <p className="font-display text-lg font-semibold text-ink leading-tight">Afipe</p>
+            <p className="text-xs text-subtle">{t("site.afipe.badge")}</p>
+          </div>
         </div>
         <h2 className={`mt-4 ${TITULO}`}>{t("site.afipe.title")}</h2>
         <p className="mt-6 text-lg text-subtle leading-relaxed max-w-xl">{t("site.afipe.subtitle")}</p>
@@ -113,8 +121,8 @@ function SlideProjeto({ chave }) {
           <span className="w-1.5 h-1.5 rounded-full bg-accent" />
           {t("site.hero.slides.delivered")}
         </span>
-        <h2 className={`mt-6 ${TITULO}`}>{t(`${base}.title`)}</h2>
-        <p className="mt-6 text-lg text-subtle leading-relaxed max-w-xl">{t(`${base}.solution`)}</p>
+        <h2 className={`mt-6 ${TITULO}`}>{t(`${base}.headline`)}</h2>
+        <p className="mt-6 text-lg text-subtle leading-relaxed max-w-xl">{t(`${base}.pitch`)}</p>
         <div className="mt-5 flex flex-wrap gap-1.5">
           {p.stack.map((tech) => (
             <span
@@ -130,13 +138,19 @@ function SlideProjeto({ chave }) {
           <Button href={whatsappLink(t(`${base}.message`))} name="site.projects.request" variant="outline" Icon={FaWhatsapp} />
         </div>
       </div>
-      <a href={p.link} target="_blank" rel="noreferrer" className="block mx-auto w-full max-w-xl group">
+      {/* o mesmo site no computador e no celular */}
+      <a href={p.link} target="_blank" rel="noreferrer" className="group relative block mx-auto w-full max-w-xl pb-10 sm:pb-0">
         <BrowserFrame
           src={p.image}
           domain={p.domain}
           alt={t(`${base}.title`)}
-          className="shadow-2xl transition-transform duration-500 group-hover:-translate-y-1"
-          imgClassName="h-56 sm:h-80"
+          className="w-[86%] shadow-2xl transition-transform duration-500 group-hover:-translate-y-1"
+          imgClassName="h-52 sm:h-72"
+        />
+        <PhoneShot
+          src={p.celular}
+          alt={t("site.hero.slides.mobileOf", { name: t(`site.hero.slides.${chave}`) })}
+          className="absolute right-0 -bottom-2 sm:-bottom-10 w-28 sm:w-40 rotate-2 transition-transform duration-500 group-hover:-translate-y-2"
         />
       </a>
     </div>
@@ -169,34 +183,29 @@ function Lateral({ lado, onClick, label }) {
 }
 
 /**
- * Topo da home em slides: Minhas soluções, Afipe, Sonatta e Emily. Passa sozinho (pausa com o
- * mouse em cima, com o foco dentro ou com "reduzir movimento"); as laterais voltam e avançam,
+ * Topo da home em slides: Minhas soluções, Afipe, Sonatta e Emily. Passa sozinho, também com o
+ * mouse em cima (só não passa com "reduzir movimento"); as laterais voltam e avançam,
  * as bolinhas mostram o slide atual, e no celular dá para arrastar.
  */
 export default function Hero() {
   const { t } = useTranslation();
   const [atual, setAtual] = useState(0);
-  const [pausado, setPausado] = useState(false);
   const toque = useRef(null);
   const ir = useCallback((i) => setAtual((i + SLIDES.length) % SLIDES.length), []);
   const tempo = SLIDES[atual].tempo;
 
   useEffect(() => {
     const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (pausado || reduzir) return undefined;
+    if (reduzir) return undefined;
     const id = setTimeout(() => ir(atual + 1), tempo);
     return () => clearTimeout(id);
-  }, [atual, pausado, ir, tempo]);
+  }, [atual, ir, tempo]);
 
   return (
     <section
       id="top"
       aria-roledescription="carousel"
       className="relative pt-28 sm:pt-32 pb-14 sm:pb-16 px-10 sm:px-16 lg:px-24"
-      onMouseEnter={() => setPausado(true)}
-      onMouseLeave={() => setPausado(false)}
-      onFocus={() => setPausado(true)}
-      onBlur={() => setPausado(false)}
       onTouchStart={(e) => (toque.current = e.touches[0].clientX)}
       onTouchEnd={(e) => {
         const dx = e.changedTouches[0].clientX - (toque.current ?? 0);
@@ -244,12 +253,10 @@ export default function Hero() {
               {/* o atual enche conforme o tempo do slide */}
               {i === atual && (
                 <span
-                  key={`${atual}-${pausado}`}
+                  key={atual}
                   aria-hidden
-                  className={`absolute inset-y-0 left-0 bg-accent ${
-                    pausado ? "w-full" : "animate-[progresso_linear_forwards]"
-                  }`}
-                  style={pausado ? undefined : { animationDuration: `${tempo}ms` }}
+                  className="absolute inset-y-0 left-0 bg-accent animate-[progresso_linear_forwards]"
+                  style={{ animationDuration: `${tempo}ms` }}
                 />
               )}
             </button>

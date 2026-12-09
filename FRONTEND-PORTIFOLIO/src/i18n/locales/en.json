@@ -15,7 +15,7 @@
       "subtitle": "AV Soluções Digitais builds websites, online menus and management systems for shops and companies that want to organize their operation and be found online.",
       "cta": "Request a quote",
       "secondary": "See services",
-      "slides": { "av": "My solutions", "afipe": "Afipe", "sonatta": "Sonatta website", "emily": "RSVP", "delivered": "Delivered project", "prev": "Previous slide", "next": "Next slide" },
+      "slides": { "av": "My solutions", "afipe": "Afipe", "sonatta": "Sonatta website", "emily": "RSVP", "delivered": "Delivered project", "prev": "Previous slide", "next": "Next slide", "app": "Mobile app", "mobileOf": "{{name}} on a phone" },
       "message": "Hi! I found AV Soluções Digitais' website and would like to request a quote."
     },
 
@@ -80,6 +80,8 @@
       "items": {
         "sonatta": {
           "title": "Sonatta band institutional website",
+          "headline": "Sonatta Music: a website that sells the band",
+          "pitch": "For couples and event planners, the site shows the band as it is: repertoire, packages, testimonials and gallery, with open dates and a quote request one tap away on WhatsApp. Great on desktop and, above all, on the phone.",
           "problem": "An events band struggling to present their work professionally and close contracts.",
           "solution": "A modern website that highlights the group's experience and makes direct contact easy for clients.",
           "benefits": [
@@ -102,6 +104,8 @@
         },
         "emily": {
           "title": "Digital invitation with RSVP dashboard",
+          "headline": "Digital invitation with RSVP",
+          "pitch": "Emily Maria's 1st birthday invitation became a website: guests open the link, see the party details and confirm in seconds. The family follows everything on a real-time dashboard, with adults, children and gifts, and exports the guest list in one click.",
           "problem": "Tracking event RSVPs over WhatsApp and spreadsheets turns messy fast.",
           "solution": "A custom invitation site with online RSVP and a real-time dashboard for the organizer, built with React and Supabase.",
           "benefits": [

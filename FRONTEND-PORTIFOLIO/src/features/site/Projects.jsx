@@ -20,7 +20,7 @@ export default function Projects() {
           <p className="mt-4 text-subtle leading-relaxed">{t("site.projects.subtitle")}</p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
           {PROJECTS.map((project, i) => {
             const base = `site.projects.items.${project.key}`;
             const benefits = t(`${base}.benefits`, { returnObjects: true });
@@ -28,7 +28,7 @@ export default function Projects() {
             return (
               <article
                 key={project.key}
-                className="reveal flex flex-col rounded-2xl border border-line bg-surface p-5 hover:border-accent transition-colors duration-300"
+                className="reveal flex flex-col"
                 style={{ "--delay": `${i * 0.1}s` }}
               >
                 <BrowserFrame
@@ -43,8 +43,7 @@ export default function Projects() {
                   <h3 className="font-display text-lg font-semibold text-ink mb-3">
                     {t(`${base}.title`)}
                   </h3>
-                  <p className="text-sm text-red-400 mb-2">{t(`${base}.problem`)}</p>
-                  <p className="text-sm text-accent mb-4">{t(`${base}.solution`)}</p>
+                  <p className="text-sm text-subtle leading-relaxed mb-4">{t(`${base}.solution`)}</p>
 
                   <ul className="space-y-2 mb-4">
                     {benefits.map((item) => (
@@ -67,7 +66,7 @@ export default function Projects() {
                   </div>
                 </div>
 
-                <div className="flex flex-col items-center">
+                <div className="flex flex-wrap gap-2">
                   <Button href={project.link} name="site.projects.visit" Icon={MdLaptopChromebook} />
                   <Button
                     href={whatsappLink(t(`${base}.message`))}

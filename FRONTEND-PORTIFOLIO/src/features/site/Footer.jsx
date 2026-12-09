@@ -22,47 +22,45 @@ export default function Footer() {
   const socials = SOCIALS.filter(({ key }) => company[key]);
 
   return (
-    <footer className="relative border-t border-line bg-surface/60">
-      <div className="max-w-6xl mx-auto px-6 py-12 grid gap-10 sm:grid-cols-3">
-        <div>
+    <footer className="relative border-t border-line">
+      <div className="max-w-6xl mx-auto px-6 py-10 flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+        <div className="max-w-xs">
           <div className="flex items-center gap-3">
             <img src="/Logo_Ayran.png" alt="" className="w-9 h-9 rounded-lg border border-line" />
             <span className="font-display font-semibold text-ink">{company.name}</span>
           </div>
-          <p className="mt-4 text-sm text-subtle max-w-xs">{t("site.footer.tagline")}</p>
+          <p className="mt-3 text-sm text-subtle">{t("site.footer.tagline")}</p>
         </div>
 
-        <div>
-          <h4 className="font-display text-sm font-semibold text-ink mb-4">{t("site.footer.navTitle")}</h4>
-          <ul className="space-y-2">
+        {/* navegação em linha, quebrando conforme a largura */}
+        <nav aria-label={t("site.footer.navTitle")}>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
             {LINKS.map(({ key, id, href }) => (
               <li key={key}>
                 <a
                   href={href ?? `/#${id}`}
                   onClick={id ? (e) => irParaSecao(e, id) : undefined}
-                  className="text-sm text-subtle hover:text-accent transition-colors">
+                  className="text-subtle hover:text-accent transition-colors"
+                >
                   {t(`site.nav.${key}`)}
                 </a>
               </li>
             ))}
             <li>
-              <a href="/afipe/privacidade" className="text-sm text-subtle hover:text-accent transition-colors">
+              <a href="/afipe/privacidade" className="text-subtle hover:text-accent transition-colors">
                 {t("site.footer.afipePrivacy")}
               </a>
             </li>
           </ul>
-        </div>
+        </nav>
 
-        <div>
-          <h4 className="font-display text-sm font-semibold text-ink mb-4">{t("site.footer.contactTitle")}</h4>
-          <ul className="space-y-2 text-sm text-subtle">
-            <li>{company.whatsappDisplay}</li>
-            {company.email && <li>{company.email}</li>}
-            {company.address && <li>{company.address}</li>}
-            <li>{company.city}</li>
-          </ul>
+        <div className="text-sm text-subtle md:text-right">
+          <p>{company.whatsappDisplay}</p>
+          {company.email && <p className="mt-1">{company.email}</p>}
+          {company.address && <p className="mt-1">{company.address}</p>}
+          <p className="mt-1">{company.city}</p>
           {socials.length > 0 && (
-            <div className="mt-4 flex gap-3">
+            <div className="mt-3 flex gap-3 md:justify-end">
               {socials.map(({ key, Icon, label }) => (
                 <a
                   key={key}
@@ -70,7 +68,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="text-subtle hover:text-accent transition-colors"
+                  className="hover:text-accent transition-colors"
                 >
                   <Icon className="w-5 h-5" />
                 </a>
@@ -80,12 +78,10 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-line">
-        <p className="max-w-6xl mx-auto px-6 py-5 text-xs text-subtle">
-          © {new Date().getFullYear()} {company.legalName || company.name}
-          {company.cnpj && ` · ${t("site.footer.cnpj")} ${company.cnpj}`} · {t("site.footer.rights")}
-        </p>
-      </div>
+      <p className="max-w-6xl mx-auto px-6 pb-8 text-xs text-subtle/80">
+        © {new Date().getFullYear()} {company.legalName || company.name}
+        {company.cnpj && ` · ${t("site.footer.cnpj")} ${company.cnpj}`} · {t("site.footer.rights")}
+      </p>
     </footer>
   );
 }

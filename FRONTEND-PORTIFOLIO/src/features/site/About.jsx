@@ -15,7 +15,7 @@ export default function About() {
           <p className="mt-4 text-subtle leading-relaxed">{t("site.about.p2")}</p>
         </div>
 
-        <div className="reveal rounded-2xl border border-line bg-surface p-6 sm:p-8">
+        <div className="reveal lg:border-l lg:border-line lg:pl-14">
           <h3 className="font-display text-sm font-semibold text-subtle uppercase tracking-widest mb-6">
             {t("site.about.stepsTitle")}
           </h3>
