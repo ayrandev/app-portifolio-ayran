@@ -49,27 +49,39 @@ export default function AfipePage() {
           <section className="px-6 py-16 sm:py-24">
             <div className="max-w-6xl mx-auto grid lg:grid-cols-[1.2fr_1fr] gap-14 items-center">
               <div className="reveal">
-                <div className="flex items-center gap-4">
-                  <img src={AFIPE_ICONE} alt="Afipe" className="w-16 h-16 rounded-2xl" />
-                  <span className="text-xs font-semibold uppercase tracking-widest text-accent">
-                    {t("site.afipe.badge")}
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-accent text-black px-3 py-1 text-xs font-semibold">
+                    <Smartphone className="w-3.5 h-3.5" />
+                    {t("site.hero.slides.app")}
                   </span>
+                  <span className="inline-flex items-center rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-medium text-accent">
+                    {t("site.afipe.soon")}
+                  </span>
+                </div>
+                <div className="mt-6 flex items-center gap-3">
+                  <img src={AFIPE_ICONE} alt="" className="w-12 h-12 rounded-2xl shadow-lg" />
+                  <div>
+                    <p className="font-display text-lg font-semibold text-ink leading-tight">Afipe</p>
+                    <p className="text-xs text-subtle">{t("site.afipe.badge")}</p>
+                  </div>
                 </div>
                 <h1 className="mt-6 font-display text-4xl sm:text-5xl font-bold text-ink leading-tight">
                   {t("site.afipe.title")}
                 </h1>
                 <p className="mt-6 text-lg text-subtle leading-relaxed">{t("site.afipe.subtitle")}</p>
-                <p className="mt-8 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-sm font-medium text-accent">
-                  <Smartphone className="w-4 h-4" />
-                  {t("site.afipe.soon")}
-                </p>
-                <div className="mt-6 grid sm:grid-cols-2 gap-3 max-w-xl">
+                <div className="mt-8 flex flex-wrap gap-3">
                   <Button href={avisar} name="site.afipe.notify" Icon={FaWhatsapp} />
                   <Button href={AFIPE_PRIVACIDADE} name="site.afipe.privacy" variant="outline" Icon={ShieldCheck} />
                 </div>
               </div>
-              <div className="reveal flex justify-center" style={{ "--delay": "0.1s" }}>
-                <PhoneShot src={AFIPE_TELAS[0].src} alt={t("site.afipe.screens.inicio")} className="w-64 sm:w-72" />
+              <div className="reveal relative flex items-start justify-center" style={{ "--delay": "0.1s" }}>
+                <div className="absolute inset-10 rounded-full bg-accent/20 blur-3xl" aria-hidden />
+                <PhoneShot src={AFIPE_TELAS[0].src} alt={t("site.afipe.screens.inicio")} className="relative w-44 sm:w-60 -rotate-3" />
+                <PhoneShot
+                  src={AFIPE_TELAS[1].src}
+                  alt={t("site.afipe.screens.previsao")}
+                  className="relative w-40 sm:w-52 mt-14 -ml-10 rotate-3"
+                />
               </div>
             </div>
           </section>
@@ -80,18 +92,16 @@ export default function AfipePage() {
               <h2 className="reveal font-display text-3xl sm:text-4xl font-bold text-ink max-w-2xl">
                 {t("site.afipe.featuresTitle")}
               </h2>
-              <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10">
                 {recursos.map((r, i) => {
                   const Icone = ICONES[i] ?? Wallet;
                   return (
                     <article
                       key={r.title}
-                      className="reveal rounded-2xl border border-line bg-surface p-6 hover:border-accent transition-colors duration-300"
+                      className="reveal border-t border-line pt-6"
                       style={{ "--delay": `${(i % 3) * 0.1}s` }}
                     >
-                      <span className="w-11 h-11 rounded-xl bg-accent/10 border border-accent/20 text-accent flex items-center justify-center">
-                        <Icone className="w-5 h-5" />
-                      </span>
+                      <Icone className="w-6 h-6 text-accent" strokeWidth={1.5} />
                       <h3 className="mt-4 font-display text-lg font-semibold text-ink">{r.title}</h3>
                       <p className="mt-2 text-sm text-subtle leading-relaxed">{r.text}</p>
                     </article>
@@ -120,8 +130,8 @@ export default function AfipePage() {
 
           {/* privacidade e assinatura */}
           <section className="px-6 py-16">
-            <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-6">
-              <div className="reveal rounded-2xl border border-accent/30 bg-surface p-8">
+            <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16">
+              <div className="reveal">
                 <ShieldCheck className="w-8 h-8 text-accent" />
                 <h2 className="mt-4 font-display text-2xl font-bold text-ink">{t("site.afipe.privacyTitle")}</h2>
                 <p className="mt-3 text-subtle leading-relaxed">{t("site.afipe.privacyText")}</p>
@@ -140,7 +150,7 @@ export default function AfipePage() {
                   {t("site.afipe.privacyLink")} →
                 </Link>
               </div>
-              <div className="reveal rounded-2xl border border-line bg-surface p-8" style={{ "--delay": "0.1s" }}>
+              <div className="reveal lg:border-l lg:border-line lg:pl-16" style={{ "--delay": "0.1s" }}>
                 <Wallet className="w-8 h-8 text-accent" />
                 <h2 className="mt-4 font-display text-2xl font-bold text-ink">{t("site.afipe.planTitle")}</h2>
                 <ul className="mt-5 space-y-3">
@@ -157,7 +167,7 @@ export default function AfipePage() {
 
           {/* lançamento */}
           <section className="px-6 py-20">
-            <div className="reveal max-w-3xl mx-auto text-center rounded-3xl border border-line bg-surface/70 p-10">
+            <div className="reveal max-w-2xl mx-auto text-center">
               <h2 className="font-display text-3xl font-bold text-ink">{t("site.afipe.ctaTitle")}</h2>
               <p className="mt-4 text-subtle leading-relaxed">{t("site.afipe.ctaText")}</p>
               <div className="mt-6">
