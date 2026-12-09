@@ -5,33 +5,7 @@ import { FaWhatsapp } from "react-icons/fa";
 import Button from "../../components/ui/Button";
 import BrowserFrame from "../../components/ui/BrowserFrame";
 import { whatsappLink } from "../../config/company";
-import SonattaSite from "../../assets/sonatta_site.jpeg";
-import FlightOnTime from "../../assets/FlightOnTime.jpeg";
-import EmilyWebPainel from "../../assets/EmilyWebPainel.jpg";
-
-const PROJECTS = [
-  {
-    key: "sonatta",
-    image: SonattaSite,
-    link: "https://sonattamusic.vercel.app/",
-    domain: "sonattamusic.vercel.app",
-    stack: ["React", "Tailwind"],
-  },
-  {
-    key: "flight",
-    image: FlightOnTime,
-    link: "https://tech-flight.vercel.app/",
-    domain: "tech-flight.vercel.app",
-    stack: ["Java", "React", "Tailwind"],
-  },
-  {
-    key: "emily",
-    image: EmilyWebPainel,
-    link: "https://emilyweb-three.vercel.app/",
-    domain: "emilyweb-three.vercel.app",
-    stack: ["React", "Supabase", "Tailwind"],
-  },
-];
+import { PROJECTS } from "./projetos";
 
 export default function Projects() {
   const { t } = useTranslation();

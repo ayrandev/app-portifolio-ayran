@@ -1,19 +1,70 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ArrowRight, ChevronLeft, ChevronRight, MapPin, MessageCircle, ShieldCheck, Smartphone } from "lucide-react";
+import { MdLaptopChromebook } from "react-icons/md";
+import { FaWhatsapp } from "react-icons/fa";
 import Button from "../../components/ui/Button";
 import BrowserFrame from "../../components/ui/BrowserFrame";
 import { company, whatsappLink } from "../../config/company";
 import { irParaSecao } from "../../hooks/irParaSecao";
 import PhoneShot from "../afipe/PhoneShot";
 import { AFIPE_ICONE, AFIPE_PRIVACIDADE, AFIPE_TELAS } from "../afipe/afipe";
-import SonattaSite from "../../assets/sonatta_site.jpeg";
-import EmilyWebPainel from "../../assets/EmilyWebPainel.jpg";
+import { projeto } from "./projetos";
 
-/** tempo de cada slide (ms) */
-const TEMPO = 8000;
+const TITULO = "font-display text-4xl sm:text-5xl lg:text-[3.2rem] font-bold leading-[1.08] text-ink text-balance";
 
-/** Slide 1: o Afipe, produto próprio da AV, em destaque. */
+/** Slide "Minhas soluções": sites e sistemas sob medida da AV, com Sonatta, Emily e o Afipe na montagem. */
+function SlideAv() {
+  const { t } = useTranslation();
+  const sonatta = projeto("sonatta");
+  const emily = projeto("emily");
+  const [inicio] = AFIPE_TELAS;
+  return (
+    <div className="grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 px-3 py-1 text-xs font-mono text-subtle">
+          <MapPin className="w-3.5 h-3.5 text-accent" />
+          {company.city}
+        </span>
+        <h1 className={`mt-6 ${TITULO}`}>{t("site.hero.title")}</h1>
+        <p className="mt-6 text-lg text-subtle leading-relaxed max-w-xl">{t("site.hero.subtitle")}</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Button href={whatsappLink(t("site.hero.message"))} name="site.hero.cta" Icon={MessageCircle} />
+          <Button
+            href="/#servicos"
+            onClick={(e) => irParaSecao(e, "servicos")}
+            name="site.hero.secondary"
+            variant="outline"
+            Icon={ArrowRight}
+          />
+        </div>
+      </div>
+      <div className="relative mx-auto w-full max-w-lg h-[320px] sm:h-[420px]">
+        <BrowserFrame
+          src={sonatta.image}
+          domain={sonatta.domain}
+          alt={t("site.projects.items.sonatta.title")}
+          className="absolute left-0 top-0 w-[82%] shadow-2xl"
+          imgClassName="h-48 sm:h-60"
+        />
+        <BrowserFrame
+          src={emily.image}
+          domain={emily.domain}
+          alt={t("site.projects.items.emily.title")}
+          className="absolute left-[6%] bottom-0 w-[62%] shadow-2xl"
+          imgClassName="h-28 sm:h-36"
+        />
+        <PhoneShot
+          src={inicio.src}
+          alt={t("site.afipe.screens.inicio")}
+          className="absolute right-0 top-[18%] w-28 sm:w-36 rotate-3 shadow-2xl"
+        />
+      </div>
+    </div>
+  );
+}
+
+/** Slide do Afipe, produto próprio da AV. */
 function SlideAfipe() {
   const { t } = useTranslation();
   const destaques = t("site.afipe.highlights", { returnObjects: true });
@@ -29,9 +80,7 @@ function SlideAfipe() {
           <img src={AFIPE_ICONE} alt="" className="w-11 h-11 rounded-xl" />
           <span className="text-xs font-semibold uppercase tracking-widest text-subtle">{t("site.afipe.badge")}</span>
         </div>
-        <h1 className="mt-4 font-display text-4xl sm:text-5xl lg:text-[3.2rem] font-bold leading-[1.08] text-ink text-balance">
-          {t("site.afipe.title")}
-        </h1>
+        <h2 className={`mt-4 ${TITULO}`}>{t("site.afipe.title")}</h2>
         <p className="mt-6 text-lg text-subtle leading-relaxed max-w-xl">{t("site.afipe.subtitle")}</p>
         <p className="mt-5 text-sm text-subtle">{destaques.join(" · ")}</p>
         <div className="mt-8 flex flex-wrap gap-3">
@@ -52,60 +101,77 @@ function SlideAfipe() {
   );
 }
 
-/** Slide 2: sites e sistemas sob medida (o topo de antes). */
-function SlideAv() {
+/** Slide de um projeto entregue (Sonatta, Emily): textos da seção Projetos. */
+function SlideProjeto({ chave }) {
   const { t } = useTranslation();
+  const p = projeto(chave);
+  const base = `site.projects.items.${chave}`;
   return (
     <div className="grid lg:grid-cols-2 gap-12 items-center">
       <div>
-        <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 px-3 py-1 text-xs font-mono text-subtle">
-          <MapPin className="w-3.5 h-3.5 text-accent" />
-          {company.city}
+        <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 px-3 py-1 text-xs font-medium text-subtle">
+          <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+          {t("site.hero.slides.delivered")}
         </span>
-        <h2 className="mt-6 font-display text-4xl sm:text-5xl lg:text-[3.2rem] font-bold leading-[1.08] text-ink text-balance">
-          {t("site.hero.title")}
-        </h2>
-        <p className="mt-6 text-lg text-subtle leading-relaxed max-w-xl">{t("site.hero.subtitle")}</p>
+        <h2 className={`mt-6 ${TITULO}`}>{t(`${base}.title`)}</h2>
+        <p className="mt-6 text-lg text-subtle leading-relaxed max-w-xl">{t(`${base}.solution`)}</p>
+        <div className="mt-5 flex flex-wrap gap-1.5">
+          {p.stack.map((tech) => (
+            <span
+              key={tech}
+              className="text-[11px] font-mono text-accent bg-accent/10 border border-accent/20 rounded px-1.5 py-0.5"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Button href={whatsappLink(t("site.hero.message"))} name="site.hero.cta" Icon={MessageCircle} />
-          <Button
-            href="/#servicos"
-            onClick={(e) => irParaSecao(e, "servicos")}
-            name="site.hero.secondary"
-            variant="outline"
-            Icon={ArrowRight}
-          />
+          <Button href={p.link} name="site.projects.visit" Icon={MdLaptopChromebook} />
+          <Button href={whatsappLink(t(`${base}.message`))} name="site.projects.request" variant="outline" Icon={FaWhatsapp} />
         </div>
       </div>
-      <div className="relative mx-auto w-full max-w-lg h-[300px] sm:h-[380px]">
+      <a href={p.link} target="_blank" rel="noreferrer" className="block mx-auto w-full max-w-xl group">
         <BrowserFrame
-          src={SonattaSite}
-          domain="sonattamusic.vercel.app"
-          alt="Site da banda Sonatta"
-          className="absolute right-0 top-0 w-[88%] shadow-2xl"
-          imgClassName="h-52 sm:h-64"
+          src={p.image}
+          domain={p.domain}
+          alt={t(`${base}.title`)}
+          className="shadow-2xl transition-transform duration-500 group-hover:-translate-y-1"
+          imgClassName="h-56 sm:h-80"
         />
-        <BrowserFrame
-          src={EmilyWebPainel}
-          domain="emilyweb-three.vercel.app"
-          alt="Painel de confirmação de presença"
-          className="absolute left-0 bottom-0 w-[68%] shadow-2xl"
-          imgClassName="h-32 sm:h-40"
-        />
-      </div>
+      </a>
     </div>
   );
 }
 
+/** Ordem e tempo (ms) de cada slide; o Afipe fica mais tempo. */
 const SLIDES = [
-  { key: "afipe", Conteudo: SlideAfipe },
-  { key: "av", Conteudo: SlideAv },
+  { key: "av", tempo: 7000, Conteudo: SlideAv },
+  { key: "afipe", tempo: 12000, Conteudo: SlideAfipe },
+  { key: "sonatta", tempo: 7000, Conteudo: () => <SlideProjeto chave="sonatta" /> },
+  { key: "emily", tempo: 7000, Conteudo: () => <SlideProjeto chave="emily" /> },
 ];
 
+/** Faixa clicável numa lateral do topo, com uma seta discreta, para voltar ou avançar o slide. */
+function Lateral({ lado, onClick, label }) {
+  const Icone = lado === "esq" ? ChevronLeft : ChevronRight;
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      className={`group absolute inset-y-0 z-10 w-8 sm:w-14 lg:w-20 flex items-center justify-center text-subtle/40 hover:text-accent transition-colors ${
+        lado === "esq" ? "left-0" : "right-0"
+      }`}
+    >
+      <Icone className="w-6 h-6 sm:w-7 sm:h-7 transition-transform group-hover:scale-110" strokeWidth={1.5} />
+    </button>
+  );
+}
+
 /**
- * Topo da home em slides: o Afipe primeiro, depois os sites e sistemas da AV. Passa sozinho
- * (pausa com o mouse em cima, com o foco dentro ou com "reduzir movimento"), tem setas,
- * abas e arraste no celular.
+ * Topo da home em slides: Minhas soluções, Afipe, Sonatta e Emily. Passa sozinho (pausa com o
+ * mouse em cima, com o foco dentro ou com "reduzir movimento"); as laterais voltam e avançam,
+ * as bolinhas mostram o slide atual, e no celular dá para arrastar.
  */
 export default function Hero() {
   const { t } = useTranslation();
@@ -113,19 +179,20 @@ export default function Hero() {
   const [pausado, setPausado] = useState(false);
   const toque = useRef(null);
   const ir = useCallback((i) => setAtual((i + SLIDES.length) % SLIDES.length), []);
+  const tempo = SLIDES[atual].tempo;
 
   useEffect(() => {
     const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (pausado || reduzir) return undefined;
-    const id = setTimeout(() => ir(atual + 1), TEMPO);
+    const id = setTimeout(() => ir(atual + 1), tempo);
     return () => clearTimeout(id);
-  }, [atual, pausado, ir]);
+  }, [atual, pausado, ir, tempo]);
 
   return (
     <section
       id="top"
       aria-roledescription="carousel"
-      className="relative pt-28 sm:pt-32 pb-16 sm:pb-20 px-6"
+      className="relative pt-28 sm:pt-32 pb-14 sm:pb-16 px-10 sm:px-16 lg:px-24"
       onMouseEnter={() => setPausado(true)}
       onMouseLeave={() => setPausado(false)}
       onFocus={() => setPausado(true)}
@@ -136,8 +203,11 @@ export default function Hero() {
         if (Math.abs(dx) > 50) ir(atual + (dx < 0 ? 1 : -1));
       }}
     >
+      <Lateral lado="esq" onClick={() => ir(atual - 1)} label={t("site.hero.slides.prev")} />
+      <Lateral lado="dir" onClick={() => ir(atual + 1)} label={t("site.hero.slides.next")} />
+
       <div className="max-w-6xl mx-auto">
-        {/* os slides ficam empilhados na mesma célula: a altura é a do maior e a troca é um fade */}
+        {/* os slides ficam empilhados na mesma célula: a altura é a do maior */}
         <div className="grid">
           {SLIDES.map(({ key, Conteudo }, i) => (
             <div
@@ -148,7 +218,7 @@ export default function Hero() {
               aria-hidden={i !== atual}
               inert={i !== atual ? "" : undefined}
               // sai rápido e o próximo entra logo depois: os textos dos dois não se sobrepõem
-              className={`col-start-1 row-start-1 transition-all ease-out ${
+              className={`col-start-1 row-start-1 self-center transition-all ease-out ${
                 i === atual
                   ? "opacity-100 translate-x-0 duration-500 delay-200"
                   : "opacity-0 pointer-events-none -translate-x-4 duration-200"
@@ -159,48 +229,31 @@ export default function Hero() {
           ))}
         </div>
 
-        <div className="mt-10 flex items-center justify-center lg:justify-start gap-3">
-          <button
-            type="button"
-            onClick={() => ir(atual - 1)}
-            aria-label={t("site.hero.slides.prev")}
-            className="w-9 h-9 rounded-full border border-line bg-surface/60 text-ink flex items-center justify-center hover:border-accent transition-colors"
-          >
-            <ChevronLeft className="w-4 h-4" />
-          </button>
-          <div role="tablist" className="flex gap-2">
-            {SLIDES.map(({ key }, i) => (
-              <button
-                key={key}
-                type="button"
-                role="tab"
-                aria-selected={i === atual}
-                onClick={() => ir(i)}
-                className={`relative overflow-hidden rounded-full px-4 py-1.5 text-xs font-medium border transition-colors ${
-                  i === atual ? "border-accent text-accent" : "border-line text-subtle hover:text-ink"
-                }`}
-              >
-                {t(`site.hero.slides.${key}`)}
-                {/* barrinha do tempo do slide atual */}
-                {i === atual && !pausado && (
-                  <span
-                    key={atual}
-                    aria-hidden
-                    className="absolute left-0 bottom-0 h-0.5 bg-accent animate-[progresso_linear_forwards]"
-                    style={{ animationDuration: `${TEMPO}ms` }}
-                  />
-                )}
-              </button>
-            ))}
-          </div>
-          <button
-            type="button"
-            onClick={() => ir(atual + 1)}
-            aria-label={t("site.hero.slides.next")}
-            className="w-9 h-9 rounded-full border border-line bg-surface/60 text-ink flex items-center justify-center hover:border-accent transition-colors"
-          >
-            <ChevronRight className="w-4 h-4" />
-          </button>
+        <div className="mt-10 flex justify-center gap-2">
+          {SLIDES.map(({ key }, i) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => ir(i)}
+              aria-label={t(`site.hero.slides.${key}`)}
+              aria-current={i === atual}
+              className={`relative h-1.5 overflow-hidden rounded-full transition-all duration-300 ${
+                i === atual ? "w-8 bg-line" : "w-1.5 bg-line hover:bg-subtle"
+              }`}
+            >
+              {/* o atual enche conforme o tempo do slide */}
+              {i === atual && (
+                <span
+                  key={`${atual}-${pausado}`}
+                  aria-hidden
+                  className={`absolute inset-y-0 left-0 bg-accent ${
+                    pausado ? "w-full" : "animate-[progresso_linear_forwards]"
+                  }`}
+                  style={pausado ? undefined : { animationDuration: `${tempo}ms` }}
+                />
+              )}
+            </button>
+          ))}
         </div>
       </div>
     </section>
